@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>LightSenseX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+       <div class="navbar">
+            <div class="icon">
+                <a href="landingpage.html" class="logo-link">
+                    <h2 class="logo">LightSenseX</h2>
+                </a>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="#" id="joinBtn">Join</a>
+                        <a href="profile.html" id="profileBtn" style="display:none;">
+                        👤
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="banner-card">
+            <div class="banner-text">
+                <h3>Sustainability starts here.</h3>
+                <p>Join the future of solving one of the leading causes of climate change: light pollution.</p>
+                <a href="about.html" class="cn">Learn More</a>
+            </div>
+        </div> 
+        <div class="overlay"></div>
+        <div class="login-form">
+            <div class="form-title">
+                <h2>Log In</h2>
+                <i class="fa fa-lock"></i>
+            </div>
+
+            <div class="logintop">
+                <form id="loginForm">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="submit" value="login">
+                </form>
+            </div>
+
+
+            <div class="Signup">
+                <a href="#" id="createAccountBtn">Create an account</a>
+            </div>
+        </div>
+        
+    </div>
+    <script>
+        const joinBtn = document.getElementById("joinBtn");
+        const profileBtn = document.getElementById("profileBtn");
+        const loginFormBox = document.querySelector(".login-form");
+        const overlay = document.querySelector(".overlay");
+        const loginForm = document.getElementById("loginForm");
+
+        // Check login status on page load
+        if (localStorage.getItem("loggedIn") === "true") {
+            joinBtn.style.display = "none";
+            profileBtn.style.display = "inline-block";
+        }
+
+        // Open login modal
+        joinBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            loginFormBox.classList.add("show");
+            overlay.classList.add("show");
+        });
+
+        // Close modal
+        overlay.addEventListener("click", function () {
+            loginFormBox.classList.remove("show");
+            overlay.classList.remove("show");
+        });
+
+        // Handle login
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Fake login (replace with real auth later)
+            const username = loginForm.querySelector("input[type='text']").value;
+
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("username", username);
+
+            joinBtn.style.display = "none";
+            profileBtn.style.display = "inline-block";
+
+            loginFormBox.classList.remove("show");
+            overlay.classList.remove("show");
+        });
+    </script>
+    <div class="Articles">
+        <h2>Protecting our Earth, one bulb at a time.
+            <h3>Read on to learn about the effects of light pollution, and its impact on real people.</h3>
+        </h2>
+    </div>
+    <div class="article-images">
+        <a href="lostbirds.html" class="lostbirds"></a>
+        <a href="trappedastronomers.html" class="trappedastronomers"></a>
+        <a href="ourclimate.html" class="ourclimate"></a>
+    </div>
+    <div class="Captions">
+        <div class="birds">
+            <h4>Lost birds</h4>
+            <p>Read about it...</p>
+        </div>
+        <div class="astronomers">
+            <h4>Trapped astronomers</h4>
+            <p>Read about it...</p>
+        </div>
+        <div class="climate">
+            <h4>Our climate</h4>
+            <p>Read about it...</p>
+        </div>
+    </div>
+    <div class="Submitobservation">
+        <div class="Joinus">
+            <h2>Be a part of the change.</h2>
+            <p>Join us as we bring citizen-science to the next level, by answering a few questions about the environment around you.</p>
+            <a href="" class="SubmitAnObservation">Submit an Observation</a>
+        </div>
+
+        <img src="map.jpg" alt="Map" class="map-image">   
+    </div>
+    <div class="banner-contact" id="contact">
+        <form action="https://formspree.io/f/xgoejdkl" method="POST">
+            <div class="bannertext">
+                <h3>Connect with us.</h3>
+                <p>Submit articles, research, and join our community of future leaders.</p>
+            </div>
+        
+            <div class="input-row">
+                <div class="first">
+                    <input type="text" placeholder="First Name" autocomplete="off" required>
+                </div>
+
+                <div class="last">
+                    <input type="text" placeholder="Last Name" autocomplete="off" required>
+                </div>
+
+                <div class="email">
+                    <input type="email" placeholder="Email Address" autocomplete="off" required>
+                </div>
+            </div>
+            <textarea rows="5" cols="60" name="message" placeholder="Enter Text" autocomplete="off" required></textarea>
+            <div class="contactcn"> <button type="submit">Send Message</button></div>
+        </form>
+    </div> 
+
+</body>
+</html>
+

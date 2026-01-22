@@ -1,0 +1,438 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.main{
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0, 0, 0.5)50%), url(litearth.jpg);
+    background-position: center;
+    background-size: cover;
+    height: 80vh;
+    
+}
+
+.navbar{
+    width: 1500px;
+    height: 70px;
+    margin: auto;
+}
+
+.icon{
+    width: 200px;
+    float: left;
+    height: 70px;
+
+}
+
+.logo{
+    color: #ffffff;
+    font-size: 35px;
+    font-family: 'Arial';
+    padding-left: 20px;
+    float: left;
+    padding-top: 21px;
+}
+
+.menu{
+    width: 400px;
+    float: right;
+    height: 70px;
+    margin-right: 270px;
+}
+
+.logo-link{
+    cursor: pointer;
+}
+
+
+ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li {
+    list-style: none;
+    padding: 0 60px; 
+    font-size: 14px;
+    margin-top: 35px;
+}
+
+ul li a{
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Arial';
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+ul li a:hover{
+    color: rgb(149, 176, 247);
+}
+
+.banner-card{
+    position: relative;
+}
+
+.banner-text{
+    position: absolute;
+    top: 25%;
+    color: #ffffff;
+    padding-top: 180px;
+    font-family: 'Arial';
+    padding-left: 85px;
+}
+
+.banner-text h3{
+    font-size: 40px;
+    font-weight: bold;
+    font-family: 'Arial';
+    margin-bottom: 25px;
+}
+
+
+.banner-text .cn {
+    display: inline-block;      
+    width: 160px;
+    height: 40px;
+    background: white;
+    color: black;
+    font-size: 20px;
+    font-family: 'Arial';         
+    border: none;
+    border-radius: 10px;
+    text-align: center;         
+    line-height: 40px;          
+    text-decoration: none;      
+    cursor: pointer;
+    margin-top: 40px;
+    transition: 0.4s ease;
+}
+
+.banner-text .cn:hover {
+    background: rgb(149, 176, 247);
+    color: black;               
+}
+
+.login-form{
+    margin: 0 auto;
+    background-color: rgba(0,0, 0, 0.66);
+    width: 30%;
+    padding: 40px 30px;
+
+}
+
+.form-title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.form-title h2{
+    font-family: 'Arial';
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 0px;
+}
+
+.form-title .fa.fa-lock{
+    font-family: 'Arial';
+    font-size: 30px;
+    color: #fff;
+
+}
+
+.login-form input{
+    font-family: 'Arial';
+    outline-color: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #666;
+    padding: 16px;
+    margin: 0;
+    width: 92%;
+    margin-bottom:  15px;
+    border: 1px solid #fff;
+    display: block;
+    background: #fff;
+}
+
+.login-form input[type="submit"]{
+    font-family: 'Arial';
+    font-size: 16px;
+    color: #fff;
+    background-color: #1fb366;
+    border: 1px solid #1fb366;
+    cursor: pointer; 
+    padding: 15px 16px;
+    letter-spacing: 1px;
+    width: 100%;
+    border-radius: 0px;
+}
+
+.login-form input[type="submit"]:hover{
+    font-family: 'Arial';
+    background: transparent;
+    color: #fff;
+    border:1px solid #fff;
+    transition: 0.5s linear;
+}
+
+.Signup{
+    font-family: 'Arial';
+    text-align: center;
+    display: table;
+    color: #fff;
+    text-decoration: none;
+    margin: auto;
+}
+
+.login-form {
+    display: none;              
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+.login-form.show {
+    display: block;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    display: none;
+}
+
+.overlay.show {
+    display: block;
+}
+
+.Articles {
+    font-size: 28px;
+    margin-top: 33px;
+    margin-left: 30px;
+    font-weight: bold;
+    font-family: 'Arial';
+    margin-bottom: 25px;
+}
+
+.Articles h3 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 30px;
+}
+
+.article-images{
+    display: flex;
+    gap: 90px;             
+    margin-left: 30px;
+}
+
+.lostbirds{
+    display: block;
+    width: 25%;
+    background: url(birds.jpg);
+    height: 50vh;
+    background-position: center;
+    margin-top: 30px;
+    cursor: pointer; 
+    transition: 0.4s ease;
+
+}
+
+.trappedastronomers{
+    display: block;
+    width: 25%;
+    height: 50vh;
+    background: url(trappedastronomers.jpg);
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 30px;
+}
+
+.ourclimate{
+    display: block;
+    width: 25%;
+    height: 50vh;
+    background: url(polar.jpg);
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 30px;
+}
+
+.footer {
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 20px;
+}
+
+.Captions {
+    font-size: 16px;
+    font-family: 'Arial';
+    display: flex;
+    gap: 250px;     
+    margin-left: 30px;        
+   
+}
+
+.birds {
+    margin-top: 15px;
+}
+
+.birds h4{
+    margin-bottom: 8px;
+}
+
+.astronomers {
+    margin-top: 15px;
+    margin-left: 93px;
+}
+
+.astronomers h4{
+    margin-bottom: 8px;
+}
+
+.climate {
+    margin-top: 15px;
+    margin-left: 36px;
+}
+
+.climate h4{
+    margin-bottom: 8px;
+}
+
+.Submitobservation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 75px;
+    margin-left: 30px;
+    font-family: Arial;
+}
+
+.Joinus h2 {
+    font-size: 37px;
+    font-weight: bold;
+}
+
+.Joinus p {
+    max-width: 1000px;
+    width: 700px;
+    font-size: 27px;
+    font-weight: normal;
+    margin-top: 40px; 
+    margin-bottom: 35px;
+    margin-right: 100px;
+}
+
+.map-image {
+    width: 650px;
+    height: 290px;
+}
+
+.Joinus a {
+    font-family: 'Arial';
+    font-size: 20px;
+    color: black;
+}
+
+.banner-contact {
+    position: relative;
+    background: rgb(241, 241, 241);
+    height: 200px;
+    margin-top: 50px;
+    padding: 20px;
+}
+
+.banner-contact form {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.bannertext h3 {
+    font-size: 40px;
+    font-weight: bold; 
+    font-family: 'Arial';
+    margin-left: 20px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+.bannertext p {
+    font-weight: normal;
+    margin-left: 25px;
+    max-width: 400px;
+    font-family: 'Arial';
+    font-size: 20px;
+    
+}
+
+.input-row {
+    gap: 1px;
+    margin-left: 150px;
+    padding-top: 30px;
+}
+
+.input-row input {
+    width: 140px;     
+    height: 20px;
+    padding: 8px;
+}
+
+textarea{
+    width: 300px;
+    height: 125px;
+    margin-top: 30px;
+
+}
+
+.contactcn button {
+    border: none;
+    outline: none; 
+    width: 150px;
+    height: 40px;
+    background: white;
+    color: black;
+    font-size: 20px;
+    font-family: Arial;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 116px;
+
+}
+.contactcn button:hover {
+    background: #e6e6e6;
+}
+
+.contactcn button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+
+
+
+

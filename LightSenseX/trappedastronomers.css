@@ -1,0 +1,186 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.navbar{
+    width: 1500px;
+    height: 70px;
+    margin: auto;
+}
+
+.icon{
+    width: 200px;
+    float: left;
+    height: 70px;
+
+}
+
+.logo{
+    color: black;
+    font-size: 35px;
+    font-family: 'Arial';
+    padding-left: 20px;
+    float: left;
+    padding-top: 21px;
+}
+
+.menu{
+    width: 400px;
+    float: right;
+    height: 70px;
+    margin-right: 270px;
+}
+
+.logo-link{
+    cursor: pointer;
+}
+
+
+ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li {
+    list-style: none;
+    padding: 0 60px; 
+    font-size: 14px;
+    margin-top: 35px;
+}
+
+ul li a{
+    text-decoration: none;
+    color: black;
+    font-family: 'Arial';
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+ul li a:hover{
+    color: rgb(149, 176, 247);
+}
+
+.header h2 {
+    font-family: 'Arial';
+    font-size: 40px;
+    padding-left: 20px;
+    padding-top: 69px;
+}
+
+.header h4 {
+    margin-top: 25px;
+    padding-left: 20px;
+    font-weight: normal;
+    font-family: 'Arial';
+    font-size: 20px;
+}
+
+
+.header h5 {
+    font-size: 20px;
+    text-decoration: none;
+    font-family: 'Arial';
+    font-weight: normal;
+    padding-left: 20px;
+    padding-top: 20px;
+    font-style: italic;
+}
+
+.header h6 {
+    font-size: 18px;
+    font-weight: normal;
+    font-family: 'Arial';
+    padding-left: 20px;
+    padding-top: 11px;
+    font-style: italic;
+}
+
+
+.article-image1 {
+    width: 1383px;
+    height: 570px;
+    padding-left: 20px;
+    padding-top: 30px;
+}
+
+.image1caption {
+    padding-left: 20px;
+    padding-top: 11px;
+    font-family: 'Times New Roman';
+}
+
+.bodytext1 p{
+    padding-left: 20px;
+    padding-top: 30px;
+    font-family: 'Arial';
+
+
+}
+
+.second-image-set {
+    display: flex;
+    padding-left: 20px;
+    padding-top: 200px;
+}
+
+.article-image2 {
+    width: 675px;
+    height: 420px;
+}
+
+.article-image3 {
+    width: 675px;
+    height: 420px;
+    padding-left: 30px;
+}
+
+.image2_3caption {
+    padding-left: 20px;
+    padding-top: 11px;
+    font-family: 'Times New Roman';
+
+}
+
+.bodytext2 {
+    padding-left: 20px;
+    padding-top: 30px;
+    font-family: 'Arial';
+
+}
+
+.author-banner {
+    position: relative;
+    background: rgb(241, 241, 241);
+    height: 175px;
+    margin-top: 100px;
+    
+}
+
+.author-banner h5 {
+    padding-top: 30px;
+    padding-left: 400px;
+    font-family: 'Arial';
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+
+.author-banner .photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: 35px;
+    left: 150px;
+
+}
+
+.author-banner h7 {
+    padding-left: 400px;
+    font-family: 'Arial';
+    font-size: 16px;
+    font-weight: normal;
+}

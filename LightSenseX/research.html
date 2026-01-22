@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Research | LightSenseX</title>
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="research.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+    <style>
+        .research-container {
+            padding: 80px 60px;
+            color: rgb(0, 0, 0);
+        }
+
+        .research-form {
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .research-form label {
+            display: block;
+            margin-top: 20px;
+        }
+
+        .research-form input,
+        .research-form select,
+        .research-form button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        #map {
+            height: 400px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR (copied from main site) -->
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+                <a href="landingpage.html" class="logo-link">
+                    <h2 class="logo">LightSenseX</h2>
+                </a>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="research.html" class="active">Research</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="#" id="joinBtn">Join</a>
+                        <a href="profile.html" id="profileBtn" style="display:none;">👤</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESEARCH CONTENT -->
+    <div class="research-container">
+        <h1>Submit a Night Sky Observation</h1>
+        <p>Contribute to real data on light pollution and sky brightness.</p>
+
+        <form class="research-form" onsubmit="submitObservation(event)">
+            <label>Location (City, State (US) or City, Country)</label>
+            <input type="text" id="location" placeholder="e.g., Somerset, NJ" required>
+
+            <label>Sky Brightness (0 = dark, 10 = bright)</label>
+            <input type="range" min="0" max="10" value="5" id="brightness">
+            <span id="brightnessValue">5</span>
+
+            <label>Number of visible stars</label>
+            <input type="number" min="0" max="5000" id="stars">
+
+            <button type="submit">Submit Observation</button>
+        </form>
+
+        <h2>Community Observations</h2>
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <script>
+        // LOGIN STATE (same as main site)
+        const joinBtn = document.getElementById("joinBtn");
+        const profileBtn = document.getElementById("profileBtn");
+
+        if (localStorage.getItem("loggedIn") === "true") {
+            joinBtn.style.display = "none";
+            profileBtn.style.display = "inline-block";
+        }
+
+        // Slider display
+        const brightnessSlider = document.getElementById("brightness");
+        const brightnessValue = document.getElementById("brightnessValue");
+        brightnessSlider.oninput = () => {
+            brightnessValue.textContent = brightnessSlider.value;
+        };
+
+        // Initialize map
+        const map = L.map("map").setView([20, 0], 2);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+        // Initialize marker cluster group
+        const markers = L.markerClusterGroup();
+        map.addLayer(markers);
+
+        // Load existing observations from localStorage
+        const savedObservations = JSON.parse(localStorage.getItem("observations")) || [];
+        savedObservations.forEach(addMarker);
+
+        // Submit Observation using Geoapify
+        async function submitObservation(e) {
+            e.preventDefault();
+
+            const location = document.getElementById("location").value.trim();
+            const brightness = brightnessSlider.value;
+            const stars = document.getElementById("stars").value;
+
+            if (!location) {
+                alert("Please enter a location.");
+                return;
+            }
+
+            const apiKey = "bd3575bb48624e55b5c4d69c5862b174"; // Your Geoapify key
+            const url = `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(location)}&limit=1&apiKey=${apiKey}`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                console.log(data); // debug
+
+                if (!data.features || data.features.length === 0) {
+                    alert("Location not found. Try a different city name.");
+                    return;
+                }
+
+                const coords = data.features[0].geometry.coordinates; // [lon, lat]
+                const obs = {
+                    location,
+                    brightness,
+                    stars,
+                    longitude: coords[0],
+                    latitude: coords[1]
+                };
+
+                // Save to localStorage
+                savedObservations.push(obs);
+                localStorage.setItem("observations", JSON.stringify(savedObservations));
+
+                // Add marker
+                addMarker(obs);
+
+                alert("Observation submitted successfully!");
+            } catch (error) {
+                console.error(error);
+                alert("Error fetching location. Check your internet connection.");
+            }
+        }
+
+        // Add marker function with clustering
+        function addMarker(obs) {
+            const marker = L.marker([obs.latitude, obs.longitude])
+                .bindPopup(`
+                    <strong>${obs.location}</strong><br>
+                    Brightness: ${obs.brightness}<br>
+                    Stars: ${obs.stars}
+                `);
+            markers.addLayer(marker); // add to cluster group
+        }
+    </script>
+</body>
+
+</html>

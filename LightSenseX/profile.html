@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your Profile</title>
+</head>
+<body>
+
+<h2 id="welcome"></h2>
+
+<h3>Your Contributions</h3>
+<ul id="articles"></ul>
+
+<button id="logout">Log Out</button>
+
+<script>
+    const username = localStorage.getItem("username");
+    const loggedIn = localStorage.getItem("loggedIn");
+
+    if (!loggedIn) {
+        window.location.href = "landingpage.html";
+    }
+
+    document.getElementById("welcome").textContent =
+        `Welcome, ${username}`;
+
+    // Example contributed articles
+    const userArticles = JSON.parse(localStorage.getItem("articles")) || [];
+
+    const list = document.getElementById("articles");
+
+    if (userArticles.length === 0) {
+        list.innerHTML = "<li>No articles yet.</li>";
+    } else {
+        userArticles.forEach(article => {
+            const li = document.createElement("li");
+            li.textContent = article;
+            list.appendChild(li);
+        });
+    }
+
+    document.getElementById("logout").addEventListener("click", () => {
+        localStorage.clear();
+        window.location.href = "landingpage.html";
+    });
+</script>
+
+</body>
+</html>
